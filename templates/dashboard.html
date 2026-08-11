@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome, {{ user }}</h2>
+<div class="hero-section">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <p>
+        Analyze your Resume, discover missing skills,
+        get interview questions and a personalized learning roadmap.
+    </p>
+
+</div>
+
+<div class="card">
+
+    <h3>🚀 Resume / Skills Analyzer</h3>
+
+    <p class="info-text">
+        Paste your complete resume or simply enter your current skills.
+        You can also upload a PDF or DOCX resume.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <textarea
+            name="resume"
+            placeholder="Paste your Resume OR Current Skills
+
+Example:
+
+Java
+Spring Boot
+MySQL
+HTML
+CSS
+Git
+React
+Python
+Docker"></textarea>
+
+        <label>📄 Upload Resume (Optional)</label>
+        <input type="file" name="file" accept=".pdf,.doc,.docx">
+
+        <label>🎯 Target Role</label>
+        <input
+            type="text"
+            name="Role"
+            placeholder="Backend Engineer / Data Analyst / Java Developer"
+            required>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+</div>
+
+{% if result %}
+
+<div class="result-section">
+
+    {% if result.error %}
+        <div class="error">
+            {{ result.error }}
+        </div>
+    {% endif %}
+
+    <h3>🧠 Skills</h3>
+
+    {% if result.get("skills") %}
+        {% for s in result.get("skills", []) %}
+            <span class="skill-tag">{{ s }}</span>
+        {% endfor %}
+    {% endif %}
+
+    <hr>
+
+    <h3>❌ Missing Skills</h3>
+
+    {% if result.get("missing_skills") %}
+        {% for s in result.get("missing_skills", []) %}
+            <span class="missing-tag">{{ s }}</span>
+        {% endfor %}
+    {% endif %}
+
+    <hr>
+
+    <h3>🛣 Learning Roadmap</h3>
+
+    {% if result.get("roadmap") %}
+        {% for s in result.get("roadmap", []) %}
+            <div class="roadmap-step">
+                {{ loop.index }}. {{ s }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <hr>
+
+    <h3>💼 Interview Questions</h3>
+
+    {% if result.get("interview_questions") %}
+        {% for s in result.get("interview_questions", []) %}
+            <div class="question">
+                {{ loop.index }}. {{ s }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

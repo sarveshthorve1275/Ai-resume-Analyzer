@@ -1,0 +1,11 @@
+# Sensitive environment variables
+.env
+.env.local
+
+# Python cache files (if using Python)
+__pycache__/
+*.pyc
+
+# Virtual environments (if applicable)
+venv/
+.venv/

@@ -1,0 +1,2324 @@
+/* =========================================================
+   AI RESUME ANALYZER
+   ADVANCED AI WEB APP UI
+   =========================================================
+
+   Main Color Palette
+   #0C0202  -> Deep black / main dark
+   #1F030E  -> Dark wine
+   #351A24  -> Burgundy
+   #CDB6BA  -> Dusty rose
+   #FFEDDC  -> Warm cream
+   #8E653E  -> Bronze / gold
+   #3B3535  -> Dark gray
+
+   ========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        Inter,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    color: #3B3535;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(142, 101, 62, 0.13),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(53, 26, 36, 0.10),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #FFEDDC 0%,
+            #F8EFE6 45%,
+            #FFF9F4 100%
+        );
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   2. SELECTION
+   ========================================================= */
+
+::selection {
+    background: #351A24;
+    color: #FFEDDC;
+}
+
+
+/* =========================================================
+   3. LINKS
+   ========================================================= */
+
+a {
+    color: #8E653E;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #351A24;
+}
+
+
+/* =========================================================
+   4. MAIN CONTAINER
+   ========================================================= */
+
+.container {
+    width: min(94%, 1240px);
+
+    /* Remove the forced screen height */
+    min-height: auto;
+    height: auto;
+
+    margin: 30px auto;
+
+    padding: 0;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 30px 80px rgba(31, 3, 14, 0.12),
+        0 8px 25px rgba(59, 53, 53, 0.08);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    overflow: hidden;
+
+    animation: pageEnter 0.7s ease both;
+}
+
+
+/* =========================================================
+   5. HEADER / NAVBAR
+   ========================================================= */
+
+header {
+    min-height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    padding: 0 34px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0C0202,
+            #1F030E
+        );
+
+    border-bottom: 1px solid rgba(205, 182, 186, 0.18);
+
+    position: relative;
+
+    z-index: 20;
+}
+
+
+/* Decorative glow */
+
+header::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #8E653E,
+            transparent
+        );
+
+    opacity: 0.7;
+}
+
+
+/* =========================================================
+   6. HEADER TITLE
+   ========================================================= */
+
+header h1 {
+    color: #FFEDDC;
+
+    font-size: 24px;
+
+    font-weight: 750;
+
+    letter-spacing: -0.5px;
+
+    white-space: nowrap;
+}
+
+header h1::before {
+    content: "✦ ";
+
+    color: #8E653E;
+}
+
+
+/* =========================================================
+   7. NAVIGATION
+   ========================================================= */
+
+/* =========================================
+   NAVIGATION BAR
+   ========================================= */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    position: relative;
+    z-index: 100;
+
+    background: rgba(255, 237, 220, 0.88);
+
+    border-bottom: 1px solid rgba(142, 101, 62, 0.20);
+
+    box-shadow:
+        0 8px 25px rgba(31, 3, 14, 0.08);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+
+/* Navigation links */
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+
+    margin: 0;
+
+    color: #1F030E !important;
+
+    background: transparent;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    border-radius: 10px;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* Hover */
+
+nav a:hover {
+    color: #FFEDDC !important;
+
+    background: linear-gradient(
+        135deg,
+        #351A24,
+        #1F030E
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 16px rgba(31, 3, 14, 0.20);
+
+    text-decoration: none;
+}
+
+
+/* Active / clicked */
+
+nav a:active {
+    transform: translateY(0);
+}
+
+
+/* Keyboard accessibility */
+
+nav a:focus-visible {
+    outline: 2px solid #8E653E;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   8. MAIN
+   ========================================================= */
+
+main {
+    margin: 0;
+
+    padding: 42px;
+}
+
+
+/* =========================================================
+   9. PAGE TITLES
+   ========================================================= */
+
+h2 {
+    color: #1F030E;
+
+    font-size: clamp(26px, 4vw, 38px);
+
+    line-height: 1.15;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 28px;
+}
+
+h2::after {
+    content: "";
+
+    display: block;
+
+    width: 58px;
+
+    height: 4px;
+
+    margin-top: 12px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8E653E,
+            #351A24
+        );
+}
+
+
+h3 {
+    color: #351A24;
+
+    font-size: 21px;
+
+    line-height: 1.3;
+
+    font-weight: 750;
+
+    margin: 20px 0 12px;
+}
+
+
+p {
+    line-height: 1.7;
+
+    color: #3B3535;
+}
+
+
+/* =========================================================
+   10. HERO SECTION
+   ========================================================= */
+
+.hero-section {
+    position: relative;
+
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 50px 35px;
+
+    margin-bottom: 30px;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+
+    background-image:
+        linear-gradient(
+            rgba(12, 2, 2, 0.70),
+            rgba(31, 3, 14, 0.82)
+        ),
+        url("../images/code_back_img.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    box-shadow:
+        0 25px 55px rgba(31, 3, 14, 0.22);
+}
+
+
+/* If image doesn't exist, gradient still looks good */
+
+.hero-section::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(142, 101, 62, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(205, 182, 186, 0.13),
+            transparent 35%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Hero decorative glow */
+
+.hero-section::after {
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    right: -100px;
+    top: -120px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(142, 101, 62, 0.20);
+
+    filter: blur(5px);
+
+    pointer-events: none;
+}
+
+
+.hero-section > * {
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* Hero title */
+
+.hero-section h1 {
+    color: #FFEDDC;
+
+    font-size: clamp(34px, 5vw, 58px);
+
+    line-height: 1.05;
+
+    font-weight: 850;
+
+    letter-spacing: -2px;
+
+    margin-bottom: 18px;
+
+    text-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+.hero-section h1::before {
+    content: "✦";
+
+    color: #8E653E;
+
+    margin-right: 12px;
+}
+
+
+.hero-section h3 {
+    color: #FFEDDC;
+
+    font-size: clamp(26px, 4vw, 40px);
+
+    margin-bottom: 14px;
+}
+
+
+.hero-section p {
+    max-width: 720px;
+
+    color: #CDB6BA;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   11. INFO TEXT
+   ========================================================= */
+
+.info-text {
+    color: #3B3535;
+
+    font-size: 15px;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   12. GENERAL CARD
+   ========================================================= */
+
+.card {
+    position: relative;
+
+    background:
+        rgba(255, 255, 255, 0.90);
+
+    border: 1px solid rgba(205, 182, 186, 0.55);
+
+    border-radius: 22px;
+
+    padding: 32px;
+
+    margin-bottom: 28px;
+
+    box-shadow:
+        0 15px 40px rgba(31, 3, 14, 0.08);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+
+    overflow: hidden;
+}
+
+
+/* Card decorative line */
+
+.card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8E653E,
+            #351A24,
+            #8E653E
+        );
+}
+
+
+.card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(142, 101, 62, 0.35);
+
+    box-shadow:
+        0 25px 55px rgba(31, 3, 14, 0.14);
+}
+
+
+/* =========================================================
+   13. ANALYZER CARD
+   ========================================================= */
+
+.card h3:first-child {
+    margin-top: 0;
+
+    font-size: 24px;
+
+    color: #1F030E;
+}
+
+
+/* =========================================================
+   14. FORM
+   ========================================================= */
+
+form {
+    width: 100%;
+}
+
+
+/* =========================================================
+   15. LABELS
+   ========================================================= */
+
+label {
+    display: block;
+
+    margin-top: 22px;
+
+    margin-bottom: 8px;
+
+    color: #351A24;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   16. INPUTS
+   ========================================================= */
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+
+    height: 52px;
+
+    padding: 0 16px;
+
+    margin-top: 10px;
+
+    border: 1.5px solid #CDB6BA;
+
+    border-radius: 13px;
+
+    outline: none;
+
+    background: #FFFDFB;
+
+    color: #1F030E;
+
+    font-size: 15px;
+
+    font-family: inherit;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+    color: #8D7E80;
+}
+
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #8E653E;
+
+    background: #FFFFFF;
+
+    box-shadow:
+        0 0 0 4px rgba(142, 101, 62, 0.10),
+        0 8px 20px rgba(31, 3, 14, 0.06);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   17. TEXTAREA
+   ========================================================= */
+
+textarea {
+    display: block;
+
+    width: 100%;
+
+    min-height: 230px;
+
+    resize: vertical;
+
+    padding: 18px;
+
+    margin-top: 14px;
+
+    border: 1.5px solid #CDB6BA;
+
+    border-radius: 16px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            145deg,
+            #FFFDFB,
+            #FFF8F1
+        );
+
+    color: #1F030E;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+textarea::placeholder {
+    color: #8B7C7E;
+
+    opacity: 1;
+}
+
+
+textarea:focus {
+    border-color: #8E653E;
+
+    box-shadow:
+        0 0 0 4px rgba(142, 101, 62, 0.10),
+        0 12px 30px rgba(31, 3, 14, 0.07);
+}
+
+
+/* =========================================================
+   18. FILE UPLOAD
+   ========================================================= */
+
+input[type="file"] {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px;
+
+    margin-top: 8px;
+
+    border: 1.5px dashed #CDB6BA;
+
+    border-radius: 13px;
+
+    background: #FFF8F1;
+
+    color: #3B3535;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+input[type="file"]:hover {
+    border-color: #8E653E;
+
+    background: #FFEDDC;
+}
+
+
+input[type="file"]::file-selector-button {
+    margin-right: 12px;
+
+    padding: 9px 15px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #351A24;
+
+    color: #FFEDDC;
+
+    font-family: inherit;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+input[type="file"]::file-selector-button:hover {
+    background: #8E653E;
+}
+
+
+/* =========================================================
+   19. BUTTONS
+   ========================================================= */
+
+button {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 50px;
+
+    padding: 0 25px;
+
+    margin-top: 25px;
+
+    border: 0;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8E653E,
+            #351A24
+        );
+
+    color: #FFFFFF;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    font-weight: 750;
+
+    letter-spacing: 0.2px;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+
+button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.20),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.6s ease;
+}
+
+
+button:hover::before {
+    left: 140%;
+}
+
+
+button:hover {
+    transform: translateY(-3px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #351A24,
+            #0C0202
+        );
+
+    box-shadow:
+        0 12px 28px rgba(31, 3, 14, 0.25);
+}
+
+
+button:active {
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   20. AUTHENTICATION CONTAINER
+   ========================================================= */
+
+.auth-container {
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
+
+    margin: 0;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(142, 101, 62, 0.22),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(53, 26, 36, 0.20),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #0C0202,
+            #1F030E 48%,
+            #351A24
+        );
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Background decorative circles */
+
+.auth-container::before {
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    top: -220px;
+    left: -180px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(205, 182, 186, 0.15);
+
+    box-shadow:
+        0 0 0 50px rgba(205, 182, 186, 0.03),
+        0 0 0 100px rgba(205, 182, 186, 0.02);
+}
+
+
+.auth-container::after {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    right: -180px;
+    bottom: -150px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(142, 101, 62, 0.12);
+
+    filter: blur(10px);
+}
+
+
+/* =========================================================
+   21. AUTH CARD
+   ========================================================= */
+
+.auth-card {
+    position: relative;
+
+    z-index: 2;
+
+    width: min(440px, 100%);
+
+    padding: 42px;
+
+    background:
+        rgba(255, 253, 251, 0.96);
+
+    border: 1px solid rgba(255,255,255,0.7);
+
+    border-radius: 26px;
+
+    box-shadow:
+        0 35px 90px rgba(0,0,0,0.38),
+        0 10px 30px rgba(0,0,0,0.15);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    animation: authEnter 0.7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+
+/* Auth top accent */
+
+.auth-card::before {
+    content: "";
+
+    display: block;
+
+    width: 55px;
+    height: 5px;
+
+    margin-bottom: 25px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8E653E,
+            #351A24
+        );
+}
+
+
+/* Auth heading */
+
+.auth-card h2 {
+    color: #1F030E;
+
+    font-size: 30px;
+
+    text-align: left;
+
+    margin-bottom: 10px;
+}
+
+
+.auth-card h2::after {
+    display: none;
+}
+
+
+/* =========================================================
+   22. AUTH SUBTEXT
+   ========================================================= */
+
+.sub-text {
+    color: #6F6264;
+
+    font-size: 14px;
+
+    text-align: left;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   23. AUTH LINKS
+   ========================================================= */
+
+.auth-links {
+    margin-top: 14px;
+
+    font-size: 14px;
+}
+
+
+.auth-links a {
+    color: #8E653E;
+
+    font-weight: 650;
+}
+
+
+.auth-links a:hover {
+    color: #351A24;
+}
+
+
+.switch-auth {
+    text-align: center;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #E5DADB;
+
+    color: #6F6264;
+
+    font-size: 14px;
+}
+
+
+.switch-auth a {
+    color: #8E653E;
+
+    font-weight: 700;
+}
+
+
+.switch-auth a:hover {
+    color: #351A24;
+}
+
+
+/* =========================================================
+   24. RESULT SECTION
+   ========================================================= */
+
+.result-section {
+    position: relative;
+
+    padding: 32px;
+
+    margin-top: 30px;
+
+    background:
+        rgba(255,255,255,0.92);
+
+    border: 1px solid rgba(205,182,186,0.5);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 45px rgba(31,3,14,0.09);
+
+    overflow: hidden;
+
+    animation: resultEnter 0.6s ease both;
+}
+
+
+.result-section::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 5px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #8E653E,
+            #351A24
+        );
+}
+
+
+.result-section h3 {
+    color: #1F030E;
+
+    margin-top: 10px;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   25. RESULT LISTS
+   ========================================================= */
+
+.result-section ul {
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+}
+
+
+.result-section li {
+    position: relative;
+
+    background: #FFF8F1;
+
+    padding: 14px 18px;
+
+    margin-bottom: 10px;
+
+    border: 1px solid #E8DCDD;
+
+    border-radius: 12px;
+
+    color: #3B3535;
+
+    transition: all 0.3s ease;
+}
+
+
+.result-section li::before {
+    content: "✦";
+
+    color: #8E653E;
+
+    margin-right: 10px;
+
+    font-weight: bold;
+}
+
+
+.result-section li:hover {
+    background: #FFEDDC;
+
+    border-color: #CDB6BA;
+
+    transform: translateX(5px);
+
+    box-shadow:
+        0 7px 18px rgba(31,3,14,0.07);
+}
+
+
+/* =========================================================
+   26. SKILL TAGS
+   ========================================================= */
+
+.skill-tag {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 9px 15px;
+
+    margin: 5px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8E653E,
+            #6D4930
+        );
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 5px 15px rgba(142,101,62,0.18);
+
+    transition: all 0.3s ease;
+}
+
+
+.skill-tag:hover {
+    transform: translateY(-3px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #351A24,
+            #1F030E
+        );
+
+    box-shadow:
+        0 8px 20px rgba(53,26,36,0.25);
+}
+
+
+/* =========================================================
+   27. MISSING SKILLS
+   ========================================================= */
+
+.missing-tag {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 9px 15px;
+
+    margin: 5px;
+
+    border-radius: 30px;
+
+    background:
+        #351A24;
+
+    color: #FFEDDC;
+
+    border: 1px solid #5B3A47;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    transition: all 0.3s ease;
+}
+
+
+.missing-tag::before {
+    content: "!";
+    
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 18px;
+    height: 18px;
+
+    margin-right: 7px;
+
+    border-radius: 50%;
+
+    background: #8E653E;
+
+    color: #FFFFFF;
+
+    font-size: 11px;
+}
+
+
+.missing-tag:hover {
+    background: #0C0202;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   28. ROADMAP
+   ========================================================= */
+
+.roadmap-step {
+    position: relative;
+
+    padding: 18px 20px 18px 55px;
+
+    margin-bottom: 14px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #FFFDFB,
+            #FFF5EA
+        );
+
+    border: 1px solid #E5DADB;
+
+    color: #3B3535;
+
+    box-shadow:
+        0 7px 20px rgba(31,3,14,0.05);
+
+    transition: all 0.3s ease;
+}
+
+
+.roadmap-step::before {
+    content: "";
+
+    position: absolute;
+
+    left: 18px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8E653E,
+            #351A24
+        );
+
+    box-shadow:
+        0 5px 12px rgba(142,101,62,0.25);
+}
+
+
+.roadmap-step:hover {
+    transform: translateX(7px);
+
+    border-color: #CDB6BA;
+
+    box-shadow:
+        0 12px 28px rgba(31,3,14,0.10);
+}
+
+
+/* =========================================================
+   29. INTERVIEW QUESTIONS
+   ========================================================= */
+
+.question {
+    position: relative;
+
+    padding: 18px 20px 18px 52px;
+
+    margin-bottom: 14px;
+
+    border-radius: 14px;
+
+    background:
+        #FFF8F1;
+
+    border: 1px solid #E6D9DA;
+
+    color: #3B3535;
+
+    transition: all 0.3s ease;
+}
+
+
+.question::before {
+    content: "?";
+
+    position: absolute;
+
+    left: 16px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+
+    background: #351A24;
+
+    color: #FFEDDC;
+
+    font-weight: 800;
+
+    font-size: 13px;
+}
+
+
+.question:hover {
+    transform: translateX(5px);
+
+    background: #FFEDDC;
+
+    border-color: #CDB6BA;
+}
+
+
+/* =========================================================
+   30. ALERTS
+   ========================================================= */
+
+.error {
+    padding: 15px 18px;
+
+    margin: 15px 0 22px;
+
+    border-radius: 12px;
+
+    background: #FFF0F0;
+
+    border: 1px solid #E7BABA;
+
+    border-left: 5px solid #8A2424;
+
+    color: #6D1515;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.success {
+    padding: 15px 18px;
+
+    margin: 15px 0 22px;
+
+    border-radius: 12px;
+
+    background: #F1F8F2;
+
+    border: 1px solid #C4DDC7;
+
+    border-left: 5px solid #3C7547;
+
+    color: #285B31;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   31. STATISTICS
+   ========================================================= */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(190px, 1fr)
+        );
+
+    gap: 18px;
+
+    margin: 28px 0;
+}
+
+
+.stat-card {
+    position: relative;
+
+    padding: 24px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #FFFFFF,
+            #FFF8F1
+        );
+
+    border: 1px solid #E5DADB;
+
+    box-shadow:
+        0 12px 30px rgba(31,3,14,0.07);
+
+    overflow: hidden;
+
+    transition: all 0.35s ease;
+}
+
+
+.stat-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    right: -35px;
+    top: -35px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(142,101,62,0.10);
+}
+
+
+.stat-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 20px 40px rgba(31,3,14,0.13);
+}
+
+
+.stat-card h3 {
+    position: relative;
+
+    color: #8E653E;
+
+    font-size: 13px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    margin: 0 0 10px;
+}
+
+
+.stat-card h2 {
+    position: relative;
+
+    margin: 0;
+
+    color: #1F030E;
+
+    font-size: 34px;
+
+    letter-spacing: -1px;
+}
+
+
+.stat-card h2::after {
+    display: none;
+}
+
+
+/* =========================================================
+   32. PROGRESS BAR
+   ========================================================= */
+
+.progress {
+    width: 100%;
+
+    height: 12px;
+
+    margin-top: 12px;
+
+    overflow: hidden;
+
+    border-radius: 50px;
+
+    background: #E8DCDD;
+}
+
+
+.progress-bar {
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8E653E,
+            #351A24
+        );
+
+    box-shadow:
+        0 0 15px rgba(142,101,62,0.25);
+
+    animation: progressFill 1.2s ease both;
+}
+
+
+/* =========================================================
+   33. HISTORY CARDS
+   ========================================================= */
+
+.history-card {
+    position: relative;
+
+    padding: 26px;
+
+    margin-bottom: 22px;
+
+    background:
+        rgba(255,255,255,0.94);
+
+    border: 1px solid #E4D7D8;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 30px rgba(31,3,14,0.07);
+
+    transition: all 0.35s ease;
+}
+
+
+.history-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 20px 40px rgba(31,3,14,0.12);
+
+    border-color: #CDB6BA;
+}
+
+
+.history-card p {
+    margin: 8px 0;
+}
+
+
+/* =========================================================
+   34. TABLE
+   ========================================================= */
+
+table {
+    width: 100%;
+
+    margin-top: 20px;
+
+    border-collapse: separate;
+
+    border-spacing: 0;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    border: 1px solid #E0D2D3;
+
+    background: #FFFFFF;
+}
+
+
+table th {
+    padding: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #351A24,
+            #1F030E
+        );
+
+    color: #FFEDDC;
+
+    font-size: 14px;
+
+    text-align: left;
+}
+
+
+table td {
+    padding: 14px;
+
+    border-bottom: 1px solid #E8DEDF;
+
+    color: #3B3535;
+}
+
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+
+table tr:hover td {
+    background: #FFF8F1;
+}
+
+
+/* =========================================================
+   35. LOADING SPINNER
+   ========================================================= */
+
+.loader {
+    width: 55px;
+    height: 55px;
+
+    margin: 35px auto;
+
+    border: 5px solid #CDB6BA;
+
+    border-top-color: #8E653E;
+
+    border-right-color: #351A24;
+
+    border-radius: 50%;
+
+    animation:
+        spin 0.85s linear infinite;
+}
+
+
+/* =========================================================
+   36. LOADING TEXT
+   ========================================================= */
+
+.loading-text {
+    text-align: center;
+
+    color: #351A24;
+
+    font-size: 15px;
+
+    font-weight: 650;
+
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   37. FOOTER
+   ========================================================= */
+
+footer {
+    padding: 24px 30px;
+
+    text-align: center;
+
+    background: #0C0202;
+
+    color: #CDB6BA;
+
+    font-size: 13px;
+
+    border-top: 1px solid rgba(205,182,186,0.15);
+}
+
+
+footer a {
+    color: #8E653E;
+
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   38. HORIZONTAL RULE
+   ========================================================= */
+
+hr {
+    border: 0;
+
+    height: 1px;
+
+    margin: 28px 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #CDB6BA,
+            transparent
+        );
+}
+
+
+/* =========================================================
+   39. SMALL TEXT
+   ========================================================= */
+
+small {
+    color: #77696B;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   40. FOCUS ACCESSIBILITY
+   ========================================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(142,101,62,0.35);
+
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   41. SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: #FFEDDC;
+}
+
+
+::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            #8E653E,
+            #351A24
+        );
+
+    border-radius: 20px;
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0C0202;
+}
+
+
+/* =========================================================
+   42. ANIMATIONS
+   ========================================================= */
+
+@keyframes pageEnter {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes authEnter {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+@keyframes resultEnter {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes progressFill {
+
+    from {
+        width: 0;
+    }
+}
+
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+@keyframes spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   43. DASHBOARD SPECIFIC
+   ========================================================= */
+
+.dashboard-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+
+.dashboard-header .welcome {
+    color: #3B3535;
+
+    font-size: 15px;
+}
+
+
+.dashboard-header .welcome strong {
+    color: #1F030E;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   44. EMPTY RESULT
+   ========================================================= */
+
+.empty-state {
+    padding: 45px 25px;
+
+    text-align: center;
+
+    border: 1px dashed #CDB6BA;
+
+    border-radius: 18px;
+
+    background: #FFF8F1;
+
+    color: #77696B;
+}
+
+
+.empty-state h3 {
+    color: #351A24;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   45. RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .container {
+        width: 95%;
+
+        margin: 20px auto;
+
+        border-radius: 22px;
+    }
+
+
+    header {
+        padding: 18px 22px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+
+    nav {
+        width: 100%;
+
+        justify-content: flex-start;
+
+        flex-wrap: wrap;
+    }
+
+
+    main {
+        padding: 28px 24px;
+    }
+
+
+    .hero-section {
+        min-height: 280px;
+
+        padding: 40px 25px;
+    }
+
+
+    .stats {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+
+
+    .card {
+        padding: 25px;
+    }
+}
+
+
+/* =========================================================
+   46. RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        background:
+            linear-gradient(
+                145deg,
+                #FFEDDC,
+                #FFF8F1
+            );
+    }
+
+
+    .container {
+        width: 100%;
+
+        min-height: 100vh;
+
+        margin: 0;
+
+        border-radius: 0;
+
+        box-shadow: none;
+    }
+
+
+    header {
+        min-height: auto;
+
+        padding: 18px;
+    }
+
+
+    header h1 {
+        font-size: 21px;
+    }
+
+
+    nav {
+        gap: 4px;
+    }
+
+
+    nav a {
+        padding: 9px 10px;
+
+        font-size: 13px;
+    }
+
+
+    main {
+        padding: 22px 16px;
+    }
+
+
+    h2 {
+        font-size: 28px;
+    }
+
+
+    h3 {
+        font-size: 19px;
+    }
+
+
+    .hero-section {
+        min-height: 280px;
+
+        padding: 35px 20px;
+
+        border-radius: 18px;
+    }
+
+
+    .hero-section h1 {
+        font-size: 36px;
+
+        letter-spacing: -1px;
+    }
+
+
+    .hero-section h3 {
+        font-size: 27px;
+    }
+
+
+    .hero-section p {
+        width: 100%;
+
+        font-size: 14px;
+    }
+
+
+    .card {
+        padding: 21px;
+
+        border-radius: 17px;
+    }
+
+
+    textarea {
+        min-height: 190px;
+
+        font-size: 14px;
+    }
+
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        height: 50px;
+
+        font-size: 14px;
+    }
+
+
+    button {
+        width: 100%;
+
+        min-height: 50px;
+    }
+
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+
+    .result-section {
+        padding: 24px 20px;
+    }
+
+
+    .auth-container {
+        padding: 18px;
+    }
+
+
+    .auth-card {
+        padding: 30px 23px;
+
+        border-radius: 21px;
+    }
+
+
+    .auth-card h2 {
+        font-size: 27px;
+    }
+
+
+    .history-card {
+        padding: 20px;
+    }
+}
+
+
+/* =========================================================
+   47. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
