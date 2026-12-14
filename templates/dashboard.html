@@ -1,25 +1,23 @@
+
 {% extends "base.html" %}
 
 {% block content %}
 
 <h2>Welcome, {{ user }}</h2>
+
 <div class="hero-section">
-
     <h1>AI Resume Analyzer</h1>
-
     <p>
-        Analyze your Resume, discover missing skills,
+        Analyze your resume, discover missing skills,
         get interview questions and a personalized learning roadmap.
     </p>
-
 </div>
 
 <div class="card">
-
     <h3>🚀 Resume / Skills Analyzer</h3>
 
     <p class="info-text">
-        Paste your complete resume or simply enter your current skills.
+        Paste your complete resume or enter your current skills.
         You can also upload a PDF or DOCX resume.
     </p>
 
@@ -30,7 +28,6 @@
             placeholder="Paste your Resume OR Current Skills
 
 Example:
-
 Java
 Spring Boot
 MySQL
@@ -39,79 +36,226 @@ CSS
 Git
 React
 Python
-Docker"></textarea>
+Docker"
+        ></textarea>
 
         <label>📄 Upload Resume (Optional)</label>
-        <input type="file" name="file" accept=".pdf,.doc,.docx">
+        <input type="file" name="file" accept=".pdf,.docx">
 
         <label>🎯 Target Role</label>
         <input
             type="text"
             name="Role"
             placeholder="Backend Engineer / Data Analyst / Java Developer"
-            required>
+            required
+        >
 
-        <button type="submit">
-            Analyze Resume
-        </button>
+        <button type="submit">Analyze Resume</button>
 
     </form>
-
 </div>
 
 {% if result %}
 
-<div class="result-section">
-
     {% if result.error %}
+
         <div class="error">
             {{ result.error }}
         </div>
-    {% endif %}
 
-    <h3>🧠 Skills</h3>
+    {% else %}
 
-    {% if result.get("skills") %}
-        {% for s in result.get("skills", []) %}
-            <span class="skill-tag">{{ s }}</span>
-        {% endfor %}
-    {% endif %}
+        {% set current_report_id = report_id if report_id is defined else result.get("report_id") %}
 
-    <hr>
+        <div class="result-section">
 
-    <h3>❌ Missing Skills</h3>
+            {% if previous_report is defined and previous_report %}
+                <h3>📁 Previous Resume Analysis</h3>
+            {% else %}
+                <h3>📊 Resume Analysis Result</h3>
+            {% endif %}
 
-    {% if result.get("missing_skills") %}
-        {% for s in result.get("missing_skills", []) %}
-            <span class="missing-tag">{{ s }}</span>
-        {% endfor %}
-    {% endif %}
+            <p>
+                <strong>Target Role:</strong>
+                {{ target_role if target_role is defined and target_role else "Not specified" }}
+            </p>
 
-    <hr>
+            <!-- SCORE CARDS -->
+            <div class="score-container">
 
-    <h3>🛣 Learning Roadmap</h3>
+                <div class="score-card">
+                    <p>ATS Resume Score</p>
+                    <h1>{{ result.get("ats_score", 0) }}<span>/100</span></h1>
 
-    {% if result.get("roadmap") %}
-        {% for s in result.get("roadmap", []) %}
-            <div class="roadmap-step">
-                {{ loop.index }}. {{ s }}
+                    <div class="progress">
+                        <div
+                            class="progress-bar"
+                            data-progress="{{ result.get('ats_score', 0) }}"
+                        ></div>
+                    </div>
+                </div>
+
+                <div class="score-card">
+                    <p>Target Role Match</p>
+                    <h1>{{ result.get("match_percentage", 0) }}<span>%</span></h1>
+
+                    <div class="progress">
+                        <div
+                            class="progress-bar"
+                            data-progress="{{ result.get('match_percentage', 0) }}"
+                        ></div>
+                    </div>
+                </div>
+
             </div>
-        {% endfor %}
-    {% endif %}
 
-    <hr>
+            {% if current_report_id %}
 
-    <h3>💼 Interview Questions</h3>
+                <a
+                    class="download-report-button"
+                    href="{{ url_for('download_report', report_id=current_report_id) }}"
+                >
+                    ⬇ Download Full Report as PDF
+                </a>
 
-    {% if result.get("interview_questions") %}
-        {% for s in result.get("interview_questions", []) %}
-            <div class="question">
-                {{ loop.index }}. {{ s }}
+            {% endif %}
+
+            <hr>
+
+            <!-- IMPROVEMENT TIPS -->
+            <h3>💡 Fix These 5 Things</h3>
+
+            {% if result.get("resume_improvements") %}
+
+                {% for tip in result.get("resume_improvements", []) %}
+
+                    <div class="improvement-card">
+                        <strong>{{ loop.index }}.</strong>
+                        {{ tip }}
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No improvement suggestions available.</p>
+
+            {% endif %}
+
+            <hr>
+
+            <!-- EXISTING SKILLS -->
+            <h3>🧠 Your Skills</h3>
+
+            {% for skill in result.get("skills", []) %}
+                <span class="skill-tag">{{ skill }}</span>
+            {% else %}
+                <p>No skills identified.</p>
+            {% endfor %}
+
+            <hr>
+
+            <!-- MISSING SKILLS -->
+            <h3>❌ Missing Skills</h3>
+
+            {% for skill in result.get("missing_skills", []) %}
+                <span class="missing-tag">{{ skill }}</span>
+            {% else %}
+                <p>No missing skills identified.</p>
+            {% endfor %}
+
+            <hr>
+
+            <!-- ROADMAP -->
+            <h3>🛣 Learning Roadmap</h3>
+
+            {% for step in result.get("roadmap", []) %}
+
+                <div class="roadmap-step">
+                    {{ loop.index }}. {{ step }}
+                </div>
+
+            {% else %}
+                <p>No roadmap available.</p>
+            {% endfor %}
+
+            <hr>
+
+            <!-- PROJECTS -->
+            <h3>💻 Recommended Projects</h3>
+
+            {% for project in result.get("projects", []) %}
+
+                <div class="question">
+                    {{ loop.index }}. {{ project }}
+                </div>
+
+            {% else %}
+                <p>No project suggestions available.</p>
+            {% endfor %}
+
+            <hr>
+
+            <!-- INTERVIEW QUESTIONS -->
+            <h3>💼 Interview Questions</h3>
+
+            {% for question in result.get("interview_questions", []) %}
+
+                <div class="question">
+                    {{ loop.index }}. {{ question }}
+                </div>
+
+            {% else %}
+                <p>No interview questions available.</p>
+            {% endfor %}
+
+            <hr>
+
+            <!-- SUGGESTED ROLES -->
+            <h3>🎯 Best Roles For You</h3>
+
+            {% for job in result.get("suggested_roles", []) %}
+
+                <div class="role-card">
+
+                    <div class="role-heading">
+                        <strong>{{ loop.index }}. {{ job.role }}</strong>
+                        <strong>{{ job.match_percentage }}%</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div
+                            class="progress-bar"
+                            style="width: {{ job.match_percentage }}%;"
+                        ></div>
+                    </div>
+
+                    <p>{{ job.reason }}</p>
+
+                </div>
+
+            {% else %}
+                <p>No suggested roles available.</p>
+            {% endfor %}
+
+            {% if current_report_id %}
+                <hr>
+                <p class="success">
+                    Your analysis has been saved successfully in History.
+                </p>
+            {% endif %}
+
+            <hr>
+
+            <div class="next-analysis-container">
+                 <a href="{{ url_for('dashboard') }}" class="next-analysis-button">
+                 ➜ Return to New Analysis
+                 </a>
             </div>
-        {% endfor %}
-    {% endif %}
 
-</div>
+        </div>
+
+    {% endif %}
 
 {% endif %}
 

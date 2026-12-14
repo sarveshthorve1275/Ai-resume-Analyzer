@@ -1,48 +1,93 @@
+
 {% extends "base.html" %}
 
 {% block content %}
 
 <h2>Your History</h2>
 
-{% for r in reports %}
+{% if reports %}
 
-<div class="card">
+    {% for r in reports %}
 
-    <p><strong>Resume Preview:</strong></p>
-    <p>{{ r.resume_text[:150] }}</p>
+    <div class="card">
 
-    <hr>
+        <p><strong>Resume Preview:</strong></p>
+        <p>{{ r.resume_text[:150] }}...</p>
 
-    <h3>Skills</h3>
-    <ul>
-        {% for s in r.result.get("skills", []) %}
-            <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
+        <p>
+            <strong>Target Role:</strong>
+            {{ r.target_role or "Not specified" }}
+        </p>
 
-    <h3>Missing Skills</h3>
-    <ul>
-        {% for s in r.result.get("missing_skills", []) %}
-            <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
+        <p>
+            <strong>Analysis Date:</strong>
+            {{ r.created_at.strftime("%d-%m-%Y %I:%M %p") if r.created_at else "Not available" }}
+        </p>
 
-    <h3>Roadmap</h3>
-    <ul>
-        {% for s in r.result.get("roadmap", []) %}
-            <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
+        <hr>
 
-    <h3>Interview Questions</h3>
-    <ul>
-        {% for s in r.result.get("interview_questions", []) %}
-            <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
+        <h3>Skills</h3>
+        <ul>
+            {% for s in r.result.get("skills", []) %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
 
-</div>
+        <h3>Missing Skills</h3>
+        <ul>
+            {% for s in r.result.get("missing_skills", []) %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
 
-{% endfor %}
+        <h3>Roadmap</h3>
+        <ul>
+            {% for s in r.result.get("roadmap", []) %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Interview Questions</h3>
+        <ul>
+            {% for s in r.result.get("interview_questions", []) %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+
+        <hr>
+
+        <form
+            method="POST"
+            action="{{ url_for('delete_report', report_id=r.id) }}"
+            onsubmit="return confirm('Are you sure you want to permanently delete this resume history?');"
+        >
+            <button
+                type="submit"
+                style="
+                    background-color: #b42318;
+                    color: white;
+                    border: none;
+                    padding: 11px 24px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-weight: 600;
+                "
+            >
+                Delete History
+            </button>
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="card">
+        <h3>No Resume History Found</h3>
+        <p>Your analyzed resumes will appear here.</p>
+    </div>
+
+{% endif %}
 
 {% endblock %}
